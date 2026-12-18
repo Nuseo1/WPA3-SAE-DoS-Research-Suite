@@ -97,11 +97,10 @@ pip install scapy
 
 1. Put one adapter into **Managed Mode** (for connection attempts).  
 2. Put a second adapter into **Monitor Mode** (for sniffing).  
-3. Edit `sae_extractor.py`:
+3. Edit `sae_extractor_arxiv_all_groups.py`:
 
 ```python
 MANAGED_IFACE = "wlan1"           # Normal adapter (Managed Mode)
-MONITOR_IFACE = "wlan0mon"       # Monitor‑Mode adapter
 TARGET_SSID = "Your_SSID"
 TARGET_BSSID = "AA:BB:CC:DD:EE:11".lower()
 TARGET_CHANNEL = "11"
@@ -111,7 +110,7 @@ NUM_PAIRS = 20
 4. Run the extractor:
 
 ```bash
-sudo python3 sae_extractor.py
+sudo python3 sae_extractor_arxiv_all_groups.py
 ```
 
 The process will take several minutes—it performs 20 separate connection attempts with random passwords. At the end you will receive two Python lists: **`SAE_SCALAR_HEX_LIST`** and **`SAE_FINITE_HEX_LIST`**.
